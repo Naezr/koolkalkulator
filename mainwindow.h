@@ -36,6 +36,8 @@ private slots:
     void on_keyEquals_released();
     void on_keyClear_released();
 
+    void on_keySign_released();
+
 private:
     Ui::MainWindow *ui;
 

@@ -57,6 +57,16 @@ void MainWindow::on_NumKeyPress(int num)
     renderBuffer(ui->LCDInput, inputBuffer);
 }
 
+void MainWindow::on_keySign_released()
+{
+    if (inputBuffer == "0" || inputBuffer == "E") inputBuffer = "";
+    if (inputBuffer.startsWith("-"))
+        inputBuffer.remove(0,1);
+    else inputBuffer = "-" + inputBuffer;
+    renderBuffer(ui->LCDInput, inputBuffer);
+}
+
+
 void MainWindow::on_keyDel_released()
 {
     int bufLen = inputBuffer.length();
@@ -129,4 +139,6 @@ void MainWindow::on_keyClear_released()
     currentAction = None;
     ui->actionLabel->setText("");
 }
+
+
 
